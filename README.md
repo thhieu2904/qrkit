@@ -3,7 +3,7 @@
 Bộ công cụ tạo mã QR không quảng cáo.
 
 - `web/`: trang web tạo mã QR (một file `index.html`, chạy được cả khi không có mạng).
-- `desktop/`: ứng dụng Windows hiển thị mã QR (sẽ làm sau).
+- `desktop/`: ứng dụng Windows hiển thị mã QR cho người dân quét, có phần cài đặt khoá bằng mật khẩu. Xem [desktop/README.md](desktop/README.md).
 
 ## Trang web (`web/`)
 

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'">
+<title>QR Kit</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="tabbar" id="tabbar">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-display" data-tab="display" aria-selected="true">Hiển thị</button>
+    <button class="tab" role="tab" id="tab-settings" data-tab="settings" aria-selected="false">Cài đặt</button>
+  </div>
+  <button class="ghost" id="btn-fullscreen" title="Bật/tắt toàn màn hình (F11)">Toàn màn hình <kbd>F11</kbd></button>
+</nav>
+
+<main>
+  <!-- Tab Hiển thị: chỉ có đầu trang và lưới mã -->
+  <section class="view view-display" id="view-display" role="tabpanel" aria-labelledby="tab-display">
+    <header class="banner" id="banner">
+      <img id="banner-logo" alt="">
+      <h1 id="banner-name"></h1>
+    </header>
+    <div class="stage" id="stage">
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p class="empty-title">Chưa có mã nào để hiển thị</p>
+        <p>Vào tab <b>Cài đặt</b> để thêm mã và chọn mã cần hiện.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab Cài đặt: có mật khẩu -->
+  <section class="view view-settings" id="view-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="wrap">
+
+      <!-- Lần đầu: tạo mật khẩu -->
+      <form class="card gate" id="gate-create" hidden autocomplete="off">
+        <h2>Tạo mật khẩu cho phần Cài đặt</h2>
+        <p class="muted">Lần đầu dùng app. Mật khẩu này giữ cho người khác không sửa được danh sách mã.</p>
+        <label class="lb" for="create-pw">Mật khẩu</label>
+        <input type="password" id="create-pw" autocomplete="new-password">
+        <label class="lb" for="create-pw2">Nhập lại mật khẩu</label>
+        <input type="password" id="create-pw2" autocomplete="new-password">
+        <p class="err" id="create-err"></p>
+        <button class="primary" type="submit">Tạo mật khẩu</button>
+      </form>
+
+      <!-- Đã có mật khẩu: mở khoá -->
+      <form class="card gate" id="gate-unlock" hidden autocomplete="off">
+        <h2>Nhập mật khẩu</h2>
+        <p class="muted">Phần Cài đặt đang khoá.</p>
+        <input type="password" id="unlock-pw" autocomplete="current-password" aria-label="Mật khẩu">
+        <p class="err" id="unlock-err"></p>
+        <button class="primary" type="submit" id="unlock-btn">Mở khoá</button>
+      </form>
+
+      <!-- Nội dung cài đặt -->
+      <div id="settings-body" hidden>
+        <div class="page-head">
+          <h2>Cài đặt</h2>
+          <button type="button" id="btn-lock">Khoá lại</button>
+        </div>
+
+        <section class="card">
+          <h3>Đơn vị</h3>
+          <div class="agency">
+            <img id="agency-logo" class="agency-logo" alt="Biểu tượng đơn vị">
+            <div class="agency-fields">
+              <label class="lb" for="agency-name">Tên đơn vị (hiện ở đầu màn hình)</label>
+              <input type="text" id="agency-name" maxlength="200">
+              <div class="row-btns">
+                <label class="btn" for="logo-file">Đổi biểu tượng</label>
+                <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp" hidden>
+                <button type="button" id="logo-reset">Dùng biểu tượng mặc định</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Thêm mã</h3>
+          <form id="add-form" autocomplete="off">
+            <label class="lb" for="add-title">Tiêu đề (hiện dưới mã)</label>
+            <input type="text" id="add-title" maxlength="200" placeholder="Ví dụ: Đăng ký khai sinh">
+            <div class="seg" role="radiogroup" aria-label="Cách thêm mã">
+              <button type="button" class="seg-btn" data-mode="link" aria-pressed="true">Dán link</button>
+              <button type="button" class="seg-btn" data-mode="image" aria-pressed="false">Tải ảnh mã QR</button>
+            </div>
+            <div id="add-link-box">
+              <textarea id="add-link" rows="2" placeholder="https://dichvucong.gov.vn/..."></textarea>
+            </div>
+            <div id="add-image-box" hidden>
+              <label class="drop" id="drop" for="add-image">
+                <img id="add-image-preview" alt="" hidden>
+                <span id="drop-text">Bấm để chọn ảnh, hoặc kéo ảnh mã QR thả vào đây</span>
+              </label>
+              <input type="file" id="add-image" accept="image/*" hidden>
+              <p class="hint" id="add-image-note"></p>
+            </div>
+            <p class="err" id="add-err"></p>
+            <button class="primary" type="submit">Thêm mã</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="list-head">
+            <h3>Danh sách mã <span class="count" id="list-count"></span></h3>
+            <div class="row-btns">
+              <button type="button" id="show-all">Hiện tất cả</button>
+              <button type="button" id="show-none">Ẩn tất cả</button>
+            </div>
+          </div>
+          <p class="hint">Đánh dấu ô bên trái để mã hiện trên tab Hiển thị. Sửa tiêu đề ngay trong ô chữ. Thứ tự trên màn hình theo thứ tự danh sách.</p>
+          <ul class="list" id="list"></ul>
+          <p class="muted" id="list-empty" hidden>Chưa có mã nào. Thêm mã ở phần bên trên.</p>
+        </section>
+
+        <form class="card" id="pw-form" autocomplete="off">
+          <h3>Đổi mật khẩu</h3>
+          <div class="pw-grid">
+            <div><label class="lb" for="pw-old">Mật khẩu hiện tại</label><input type="password" id="pw-old" autocomplete="current-password"></div>
+            <div><label class="lb" for="pw-new">Mật khẩu mới</label><input type="password" id="pw-new" autocomplete="new-password"></div>
+            <div><label class="lb" for="pw-new2">Nhập lại mật khẩu mới</label><input type="password" id="pw-new2" autocomplete="new-password"></div>
+          </div>
+          <p class="err" id="pw-err"></p>
+          <button type="submit">Đổi mật khẩu</button>
+        </form>
+
+        <p class="foot" id="foot"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

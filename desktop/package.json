@@ -1,0 +1,67 @@
+{
+  "name": "qrkit-desktop",
+  "productName": "QR Kit",
+  "version": "1.0.0",
+  "description": "Ứng dụng Windows hiển thị mã QR cho người dân quét",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Nguyễn Thanh Hiếu",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "vn.thhieu.qrkit",
+    "productName": "QR Kit",
+    "artifactName": "QRKit-${version}-${arch}-${target}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "src/**"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "QR Kit",
+      "artifactName": "QRKit-Setup-${version}.${ext}",
+      "installerLanguages": [
+        "vi_VN"
+      ],
+      "language": "1066",
+      "uninstallDisplayName": "QR Kit"
+    },
+    "portable": {
+      "artifactName": "QRKit-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -32,6 +32,18 @@ test('giữ dấu phẩy nằm trong link (Google Maps)', () => {
   assert.deepEqual(arr(splitLinks('https://x.vn/?a=1,2,3')), ['https://x.vn/?a=1,2,3']);
 });
 
+test('tách link thiếu https:// sau dấu phẩy và khoảng trắng', () => {
+  assert.deepEqual(arr(splitLinks('https://a.vn/x, forms.gle/abc123')), ['https://a.vn/x', 'forms.gle/abc123']);
+  assert.deepEqual(arr(splitLinks('forms.gle/abc, www.travinh.gov.vn,  b.vn:8080/y, https://c.vn')),
+    ['forms.gle/abc', 'www.travinh.gov.vn', 'b.vn:8080/y', 'https://c.vn']);
+});
+
+test('không tách nhầm dấu phẩy trong link hoặc trong câu chữ', () => {
+  for (const s of ['https://x.vn/?a=1,b.vn/y', 'https://www.google.com/maps/@9.9347, 106.3455,15z', 'Xin chào, mời quét mã', 'Liên hệ, a@b.vn']) {
+    assert.deepEqual(arr(splitLinks(s)), [s]);
+  }
+});
+
 test('bỏ dấu phẩy thừa ở cuối', () => {
   assert.deepEqual(arr(splitLinks('https://a.vn/x,\nhttps://b.vn,')), ['https://a.vn/x', 'https://b.vn']);
 });

@@ -15,15 +15,15 @@ Dán một hoặc nhiều link (cách nhau bằng dấu phẩy hoặc xuống d�
 
 Xem thử trên máy: mở file `web/index.html` bằng trình duyệt.
 
-### Đưa lên Vercel (gói Hobby, miễn phí)
+### Đưa lên GitHub Pages (miễn phí)
 
-1. Vào https://vercel.com, đăng nhập bằng GitHub.
-2. Bấm **Add New… → Project**, chọn repo `qrkit`, bấm **Import**.
-3. Ở **Root Directory** bấm **Edit**, chọn thư mục `web`.
-4. **Framework Preset** để **Other**. Không cần Build Command hay Output Directory.
-5. Bấm **Deploy**. Xong sẽ có địa chỉ dạng `qrkit-xxx.vercel.app`.
+Địa chỉ trang: https://thhieu2904.github.io/qrkit/
 
-Từ đó mỗi lần merge vào nhánh `main`, Vercel tự cập nhật trang. Muốn dùng tên miền riêng thì vào **Settings → Domains** của project.
+Chỉ cần bật một lần: vào **Settings → Pages** của repo, ở **Source** chọn **GitHub Actions**. Sau đó vào **Actions → Web (GitHub Pages)**, bấm **Run workflow** để đưa trang lên lần đầu.
+
+Từ đó mỗi lần merge vào `main` có sửa `web/`, GitHub Actions (`.github/workflows/pages.yml`) chạy kiểm thử rồi tự cập nhật trang.
+
+Lịch sử mã lưu theo địa chỉ trang. Nếu đổi sang tên miền khác, lịch sử cũ không hiện ở địa chỉ mới, nên hãy **Xuất log** trước khi đổi.
 
 ### Kiểm thử
 

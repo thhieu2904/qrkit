@@ -127,11 +127,14 @@ function stripMarks(s){
 function slugify(s){
   return stripMarks(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 }
-// Tách ô nhập thành danh sách link: theo dòng, và theo dấu phẩy chỉ khi ngay sau nó là một link http(s) mới.
+// Tách ô nhập thành danh sách link: theo dòng, và theo dấu phẩy khi sau nó là một link mới:
+// link http(s), hoặc khoảng trắng rồi tới link thiếu https:// (vd ", forms.gle/abc").
+// Dấu phẩy nằm trong link (vd Google Maps) được giữ nguyên.
+var LINK_COMMA=/,(?:\s*(?=https?:\/\/)|\s+(?=[^\s\/,@:?#]+\.[a-z]{2,}(?::\d+)?(?:\/\S*)?\s*(?:,|$)))/i;
 function splitLinks(text){
   var out=[];
   String(text||'').split(/\r?\n/).forEach(function(line){
-    line.split(/,\s*(?=https?:\/\/)/i).forEach(function(p){
+    line.split(LINK_COMMA).forEach(function(p){
       p=p.trim().replace(/[\s,]+$/,'');
       if(p) out.push(p);
     });

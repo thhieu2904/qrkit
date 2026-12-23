@@ -2,8 +2,12 @@
 
 Bộ công cụ tạo mã QR không quảng cáo.
 
-- `web/`: trang web tạo mã QR (một file `index.html`, chạy được cả khi không có mạng).
-- `desktop/`: ứng dụng Windows hiển thị mã QR cho người dân quét, có phần cài đặt khoá bằng mật khẩu. Xem [desktop/README.md](desktop/README.md).
+| Phần | Dùng để | Dùng ở đâu |
+|---|---|---|
+| [`web/`](web/) | Tạo mã QR từ link, tải ảnh PNG | https://thhieu2904.github.io/qrkit/ |
+| [`desktop/`](desktop/) | Hiện bảng mã QR lên màn hình cho người dân quét | App Windows 10/11, tải ở [Releases](https://github.com/thhieu2904/qrkit/releases) |
+
+Hai phần chạy độc lập, không dùng chung dữ liệu. Cả hai đều không cần mạng để tạo và hiện mã.
 
 ## Trang web (`web/`)
 
@@ -25,8 +29,32 @@ Từ đó mỗi lần merge vào `main` có sửa `web/`, GitHub Actions (`.gith
 
 Lịch sử mã lưu theo địa chỉ trang. Nếu đổi sang tên miền khác, lịch sử cũ không hiện ở địa chỉ mới, nên hãy **Xuất log** trước khi đổi.
 
-### Kiểm thử
+## App Windows (`desktop/`)
+
+Dành cho màn hình đặt ở bộ phận một cửa: mở lên là thấy bảng niêm yết toàn màn hình, người dân đưa điện thoại lên quét.
+
+- Có sẵn 18 thủ tục hành chính trên Cổng Dịch vụ công.
+- Thêm, sửa, bật tắt từng mã trong phần **Cài đặt** có mật khẩu. Dán được nhiều link một lần hoặc chép từ Excel.
+- App tự chia lưới để mã to nhất có thể, trên cả màn hình ngang và dọc.
+- Cài bằng một file `QRKit-Setup-x.y.z.exe`, tự tạo biểu tượng ngoài Desktop.
+
+Hướng dẫn cài, cách dùng và cách đóng gói: [desktop/README.md](desktop/README.md).
+
+## Kiểm thử
+
+Cần Node.js 22 trở lên.
 
 ```
-node --test tests/*.test.js
+node --test tests/*.test.js     # trang web
+cd desktop && npm test          # app Windows
 ```
+
+## Cấu trúc repo
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `web/index.html` | Toàn bộ trang web, thư viện tạo mã nhúng sẵn |
+| `tests/` | Kiểm thử cho trang web |
+| `desktop/` | App Windows và kiểm thử của app |
+| `.github/workflows/pages.yml` | Kiểm thử rồi đưa trang web lên GitHub Pages |
+| `.github/workflows/desktop.yml` | Kiểm thử rồi đóng gói app thành file `.exe` |

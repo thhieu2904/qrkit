@@ -9,12 +9,29 @@ App có 2 màn hình:
 
 ## Cài đặt app
 
-Tải file `.exe` ở mục **Releases** của repo (hoặc mục **Artifacts** của lần chạy GitHub Actions gần nhất). Có 2 bản, chọn một:
+Tải file `.exe` ở mục [Releases](https://github.com/thhieu2904/qrkit/releases) của repo, hoặc mục **Artifacts** của lần chạy GitHub Actions gần nhất. Có 2 bản, chọn một:
 
-- `QRKit-Setup-x.y.z.exe`: bản cài đặt, nên dùng bản này. Lúc cài có ô tích chọn để tạo 2 biểu tượng ngoài Desktop: **QR Kit** (mở bảng mã cho người dân quét) và **QR Kit - Cài đặt** (mở thẳng phần Cài đặt, vẫn hỏi mật khẩu).
-- `QRKit-Portable-x.y.z.exe`: một file chạy luôn, không cần cài. Mở lâu hơn vài giây vì phải giải nén mỗi lần chạy.
+| File | Khi nào dùng |
+|---|---|
+| `QRKit-Setup-x.y.z.exe` | **Nên dùng.** Bản cài đặt, có biểu tượng ngoài Desktop, mở nhanh |
+| `QRKit-Portable-x.y.z.exe` | Chạy luôn, không cài. Mở chậm hơn vài giây vì phải giải nén mỗi lần chạy |
 
-App chưa có chữ ký số, nên lần đầu mở Windows có thể hiện **Windows đã bảo vệ PC của bạn**. Bấm **Thông tin bổ sung** rồi **Vẫn chạy**.
+Các bước cài:
+
+1. Mở `QRKit-Setup-x.y.z.exe`. App chưa có chữ ký số nên Windows có thể hiện **Windows đã bảo vệ PC của bạn**: bấm **Thông tin bổ sung** rồi **Vẫn chạy**. Phần mềm diệt virus cũng có thể hỏi.
+2. Chọn thư mục cài (để nguyên cũng được), bấm **Tiến**.
+3. Tích biểu tượng muốn tạo ngoài Desktop, bấm **Cài đặt**, xong bấm **Hoàn thành**.
+
+| Biểu tượng | Mở ra |
+|---|---|
+| **QR Kit** | Bảng mã toàn màn hình cho người dân quét |
+| **QR Kit - Cài đặt** | Thẳng phần Cài đặt (vẫn hỏi mật khẩu). App đang mở sẵn thì chuyển sang Cài đặt |
+
+App cài cho tài khoản Windows đang dùng, không cần quyền quản trị. Muốn cài không cần bấm: `QRKit-Setup-x.y.z.exe /S`.
+
+**Cập nhật:** tải bản mới rồi cài đè, dữ liệu vẫn còn. App không tự cập nhật.
+
+**Gỡ app:** vào phần Ứng dụng trong Cài đặt của Windows. Danh sách mã vẫn được giữ trong `%APPDATA%\QRKit`, muốn xoá sạch thì xoá cả thư mục đó.
 
 ## Cách dùng
 
@@ -55,6 +72,20 @@ npm test        # kiểm thử chia lưới, độ dày mã, mật khẩu, lưu 
 npm run dist    # đóng gói .exe vào desktop/dist (chạy trên Windows)
 ```
 
+Chỉ tạo bộ cài: `npx electron-builder --win nsis --publish never`.
+
+Thử giao diện như máy mới: đóng app, đổi tên thư mục `%APPDATA%\QRKit` rồi mở lại.
+
+### Bộ cài
+
+electron-builder gói app cùng Electron rồi dùng NSIS tạo file cài đặt. Cấu hình nằm ở mục `build` trong `package.json`. Trang tích chọn biểu tượng và việc tạo, gỡ 2 biểu tượng nằm ở `build/installer.nsh` (electron-builder tự nạp file này). Biểu tượng Cài đặt mở cùng file `QR Kit.exe` kèm tham số `--cai-dat`.
+
+### Danh mục có sẵn
+
+18 thủ tục nằm trong `src/defaults.js`, dùng khi máy chưa có dữ liệu. Sửa file này không làm đổi dữ liệu trên máy đã dùng app; máy đó bấm **Nạp danh mục có sẵn** để thêm những mã còn thiếu.
+
+### Phát hành
+
 Đóng gói bằng GitHub Actions (`.github/workflows/desktop.yml`): mỗi PR có sửa `desktop/` sẽ tạo file `.exe` ở mục Artifacts. Muốn phát hành bản mới: tăng `version` trong `package.json`, merge vào `main`, rồi đẩy tag:
 
 ```
@@ -68,7 +99,7 @@ Actions sẽ tạo một Release có sẵn 2 file `.exe`.
 
 | File | Việc |
 |---|---|
-| `main.js` | Mở cửa sổ toàn màn hình, phím F11, lưu dữ liệu và kiểm tra mật khẩu |
+| `main.js` | Mở cửa sổ toàn màn hình, phím F11, tham số `--cai-dat`, lưu dữ liệu và kiểm tra mật khẩu |
 | `preload.js` | Cầu nối an toàn giữa giao diện và `main.js` |
 | `lib/auth.js` | Băm mật khẩu bằng scrypt (không lưu mật khẩu gốc) |
 | `lib/store.js` | Đọc/ghi file JSON, ghi qua file tạm để không hỏng khi mất điện |
@@ -76,7 +107,7 @@ Actions sẽ tạo một Release có sẵn 2 file `.exe`.
 | `src/defaults.js` | Danh mục 18 thủ tục có sẵn |
 | `src/app.js`, `index.html`, `styles.css` | Giao diện màn hình mã và Cài đặt |
 | `src/vendor/` | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT, giống bản web) và [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0, đọc ảnh mã tải lên) |
-| `build/installer.nsh` | Trang tích chọn shortcut của bộ cài |
+| `build/installer.nsh` | Trang tích chọn biểu tượng của bộ cài, tạo và gỡ biểu tượng |
 | `build/icon.ico` | Biểu tượng app, cắt từ logo của trung tâm |
 
 ### Vì sao dùng Electron
@@ -85,4 +116,4 @@ Actions sẽ tạo một Release có sẵn 2 file `.exe`.
 - Viết bằng HTML/JS như trang `web/`, dùng chung thư viện tạo mã. Không có bước biên dịch, chỉ cần Node.js.
 - `electron-builder` tạo cả bản cài đặt lẫn bản một file, chạy được trên GitHub Actions.
 
-Đổi lại file `.exe` nặng khoảng 80 MB. Nếu sau này cần nhẹ hơn, có thể chuyển sang Tauri mà giữ nguyên toàn bộ thư mục `src/`.
+Đổi lại file `.exe` nặng khoảng 110 đến 120 MB. Nếu sau này cần nhẹ hơn, có thể chuyển sang Tauri mà giữ nguyên toàn bộ thư mục `src/`.

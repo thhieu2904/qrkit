@@ -4,7 +4,7 @@ Bộ công cụ tạo mã QR không quảng cáo.
 
 | Phần | Dùng để | Dùng ở đâu |
 |---|---|---|
-| [`web/`](web/) | Tạo mã QR từ link, tải ảnh PNG | https://thhieu2904.github.io/qrkit/ |
+| [`web/`](web/) | Tạo mã QR từ link, tải ảnh PNG | https://qrkit.thhieu.ap.vn/ |
 | [`desktop/`](desktop/) | Hiện bảng mã QR lên màn hình cho người dân quét | App Windows 10/11, tải ở [Releases](https://github.com/thhieu2904/qrkit/releases) |
 
 Hai phần chạy độc lập, không dùng chung dữ liệu. Cả hai đều không cần mạng để tạo và hiện mã.
@@ -21,7 +21,7 @@ Xem thử trên máy: mở file `web/index.html` bằng trình duyệt.
 
 ### Đưa lên GitHub Pages (miễn phí)
 
-Địa chỉ trang: https://thhieu2904.github.io/qrkit/
+Địa chỉ trang: https://qrkit.thhieu.ap.vn/ (địa chỉ cũ https://thhieu2904.github.io/qrkit/ tự chuyển sang đây).
 
 Chỉ cần bật một lần: vào **Settings → Pages** của repo, ở **Source** chọn **GitHub Actions**. Sau đó vào **Actions → Web (GitHub Pages)**, bấm **Run workflow** để đưa trang lên lần đầu.
 

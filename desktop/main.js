@@ -4,6 +4,7 @@ const path = require('path');
 const { createStore } = require('./lib/store');
 const auth = require('./lib/auth');
 const { normalizeData } = require('./src/logic');
+const defaults = require('./src/defaults');
 
 // Dữ liệu nằm ở %APPDATA%\QRKit (bản cài đặt và bản portable dùng chung).
 app.setPath('userData', path.join(app.getPath('appData'), 'QRKit'));
@@ -11,6 +12,8 @@ if (process.platform === 'win32') app.setAppUserModelId('vn.thhieu.qrkit');
 
 const DATA_FILE = 'du-lieu.json';
 const AUTH_FILE = 'mat-khau.json';
+// Shortcut "QR Kit - Cài đặt" mở app kèm tham số này để vào thẳng Cài đặt (vẫn hỏi mật khẩu).
+const SETTINGS_ARG = '--cai-dat';
 
 let win = null;
 let store = null;
@@ -18,8 +21,9 @@ let store = null;
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.on('second-instance', () => {
+  app.on('second-instance', (_e, argv) => {
     if (!win) return;
+    if (argv.includes(SETTINGS_ARG)) win.webContents.send('open-settings');
     if (win.isMinimized()) win.restore();
     win.focus();
   });
@@ -51,18 +55,14 @@ function start() {
     }
   });
 
-  win.once('ready-to-show', () => { win.maximize(); win.show(); });
+  // Mở lên là toàn màn hình, người dân chỉ thấy mã. Phóng to trước để khi thu nhỏ vẫn là cửa sổ lớn.
+  win.once('ready-to-show', () => { win.maximize(); win.show(); win.setFullScreen(true); });
 
-  // F11 bật/tắt toàn màn hình, Esc thoát toàn màn hình (bắt cả khi đang gõ trong ô nhập).
+  // F11 bật/tắt toàn màn hình (bắt cả khi đang gõ trong ô nhập). Esc cố ý không thoát toàn màn hình.
   win.webContents.on('before-input-event', (event, input) => {
-    if (input.type !== 'keyDown') return;
-    if (input.key === 'F11') {
-      event.preventDefault();
-      win.setFullScreen(!win.isFullScreen());
-    } else if (input.key === 'Escape' && win.isFullScreen()) {
-      event.preventDefault();
-      win.setFullScreen(false);
-    }
+    if (input.type !== 'keyDown' || input.key !== 'F11') return;
+    event.preventDefault();
+    win.setFullScreen(!win.isFullScreen());
   });
   const sendFs = () => win.webContents.send('fullscreen-changed', win.isFullScreen());
   win.on('enter-full-screen', sendFs);
@@ -79,7 +79,8 @@ function start() {
 }
 
 function registerIpc() {
-  ipcMain.handle('data:load', () => normalizeData(store.read(DATA_FILE, null)));
+  // Chưa có dữ liệu (mở lần đầu) thì dùng danh mục có sẵn.
+  ipcMain.handle('data:load', () => normalizeData(store.read(DATA_FILE, { items: defaults })));
 
   ipcMain.handle('data:save', (_e, data) => {
     store.write(DATA_FILE, normalizeData(data));
@@ -115,5 +116,5 @@ function registerIpc() {
     return win.isFullScreen();
   });
   ipcMain.handle('window:is-fullscreen', () => win.isFullScreen());
-  ipcMain.handle('app:info', () => ({ version: app.getVersion(), dataDir: app.getPath('userData') }));
+  ipcMain.handle('app:info', () => ({ version: app.getVersion(), dataDir: app.getPath('userData'), openSettings: process.argv.includes(SETTINGS_ARG) }));
 }

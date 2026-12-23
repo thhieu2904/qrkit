@@ -47,7 +47,7 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
+      "createDesktopShortcut": false,
       "shortcutName": "QR Kit",
       "artifactName": "QRKit-Setup-${version}.${ext}",
       "installerLanguages": [

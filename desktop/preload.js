@@ -11,5 +11,6 @@ contextBridge.exposeInMainWorld('qrkit', {
   toggleFullscreen: () => ipcRenderer.invoke('window:toggle-fullscreen'),
   isFullscreen: () => ipcRenderer.invoke('window:is-fullscreen'),
   appInfo: () => ipcRenderer.invoke('app:info'),
+  onOpenSettings: (cb) => ipcRenderer.on('open-settings', () => cb()),
   onFullscreenChange: (cb) => ipcRenderer.on('fullscreen-changed', (_e, v) => cb(v))
 });

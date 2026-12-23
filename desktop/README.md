@@ -2,31 +2,38 @@
 
 App hiển thị mã QR lên màn hình cho người dân quét, dùng ở bộ phận một cửa. Chạy trên Windows 10/11, không cần mạng, dữ liệu lưu ngay trên máy.
 
-App có 2 tab:
+App có 2 màn hình:
 
-- **Hiển thị**: đầu trang có biểu tượng và tên đơn vị, bên dưới là tất cả mã đang bật. App tự chia lưới sao cho mã to nhất có thể theo số mã và cỡ màn hình (ví dụ trên màn hình ngang: 7 mã thành 4x2, 18 mã thành 6x3). Không chuyển trang, không phải chọn cỡ. Dưới mỗi mã là tiêu đề.
-- **Cài đặt** (có mật khẩu): đổi tên đơn vị và biểu tượng, thêm mã, bật/tắt mã nào hiện, sửa tiêu đề, đổi thứ tự, xoá, đổi mật khẩu.
+- **Màn hình mã**: mở app là vào thẳng đây, toàn màn hình. Đầu trang có biểu tượng và tên đơn vị, bên dưới là tất cả mã đang bật. App tự chia lưới sao cho mã to nhất có thể theo số mã và cỡ màn hình (ví dụ trên màn hình ngang: 7 mã thành 4x2, 18 mã thành 6x3). Không chuyển trang, không phải chọn cỡ. Dưới mỗi mã là tiêu đề. Mặc định hiện dạng **bảng niêm yết** (thẻ viền đỏ, có tiêu đề bảng), tắt được trong Cài đặt.
+- **Cài đặt** (có mật khẩu, vào bằng nút bánh răng ở góc trên bên phải, nút chỉ hiện khi di chuột): đổi tên đơn vị và biểu tượng, thêm mã, bật/tắt mã nào hiện, sửa tiêu đề, đổi thứ tự, xoá, đổi mật khẩu.
 
 ## Cài đặt app
 
 Tải file `.exe` ở mục **Releases** của repo (hoặc mục **Artifacts** của lần chạy GitHub Actions gần nhất). Có 2 bản, chọn một:
 
-- `QRKit-Setup-x.y.z.exe`: bản cài đặt, tạo biểu tượng ngoài Desktop. Nên dùng bản này.
+- `QRKit-Setup-x.y.z.exe`: bản cài đặt, nên dùng bản này. Lúc cài có ô tích chọn để tạo 2 biểu tượng ngoài Desktop: **QR Kit** (mở bảng mã cho người dân quét) và **QR Kit - Cài đặt** (mở thẳng phần Cài đặt, vẫn hỏi mật khẩu).
 - `QRKit-Portable-x.y.z.exe`: một file chạy luôn, không cần cài. Mở lâu hơn vài giây vì phải giải nén mỗi lần chạy.
 
 App chưa có chữ ký số, nên lần đầu mở Windows có thể hiện **Windows đã bảo vệ PC của bạn**. Bấm **Thông tin bổ sung** rồi **Vẫn chạy**.
 
 ## Cách dùng
 
-1. Mở app, vào tab **Cài đặt**. Lần đầu app hỏi tạo mật khẩu (ít nhất 4 ký tự). Ghi mật khẩu lại ở nơi an toàn.
-2. Ở **Đơn vị**: sửa tên đơn vị (hiện to ở đầu màn hình), bấm **Đổi biểu tượng** nếu muốn dùng logo khác.
-3. Ở **Thêm mã**: nhập tiêu đề, rồi chọn một trong hai cách:
-   - **Dán link**: app tự tạo mã. Link thiếu `https://` sẽ được thêm vào.
-   - **Tải ảnh mã QR**: chọn hoặc kéo thả ảnh mã có sẵn. Nếu đọc được nội dung, app vẽ lại mã cho nét; nếu không đọc được, app hiện đúng ảnh đó.
-4. Ở **Danh sách mã**: đánh dấu ô bên trái để mã hiện trên màn hình, sửa tiêu đề ngay trong ô chữ, dùng ↑ ↓ để đổi thứ tự. Mã nào quá dày so với cỡ hiện tại sẽ có dòng cảnh báo màu vàng hoặc đỏ: nên dùng link ngắn hơn hoặc hiện ít mã hơn.
-5. Quay về tab **Hiển thị**, bấm **F11** (hoặc nút **Toàn màn hình**). Khi toàn màn hình, thanh tab được ẩn đi nên người dân không thấy nút Cài đặt. Bấm **F11** hoặc **Esc** để thoát.
+Mở app lần đầu là có sẵn 18 thủ tục trên Cổng Dịch vụ công. Muốn đổi danh mục có sẵn thì sửa `src/defaults.js` rồi đóng gói lại.
 
-Rời tab Cài đặt là app tự khoá lại, lần sau vào phải nhập mật khẩu.
+1. Mở app, di chuột rồi bấm nút bánh răng ở góc trên bên phải để vào **Cài đặt**. Lần đầu app hỏi tạo mật khẩu (ít nhất 4 ký tự). Ghi mật khẩu lại ở nơi an toàn.
+2. Ở **Đơn vị**: sửa tên đơn vị (hiện to ở đầu màn hình), bấm **Đổi biểu tượng** nếu muốn dùng logo khác.
+   Ở **Bảng niêm yết**: sửa tiêu đề bảng, dòng hướng dẫn, hoặc bỏ dấu chọn để về kiểu đơn giản.
+3. Ở **Thêm mã**: chọn một trong hai cách, rồi nhập tiêu đề:
+   - **Dán link**: app tự tạo mã. Link thiếu `https://` sẽ được thêm vào. Dán nhiều link một lần (mỗi link một dòng) thì app hiện ô tiêu đề cho từng link, bấm **Enter** để xuống ô tiếp theo. Có sẵn danh sách trong Excel thì chép 2 cột tiêu đề và link rồi dán vào, app tự điền tiêu đề.
+   - **Tải ảnh mã QR**: chọn hoặc kéo thả ảnh mã có sẵn. Nếu đọc được nội dung, app vẽ lại mã cho nét; nếu không đọc được, app hiện đúng ảnh đó.
+4. Ở **Danh sách mã**: đánh dấu ô bên trái để mã hiện trên màn hình, sửa tiêu đề ngay trong ô chữ, dùng ↑ ↓ để đổi thứ tự. Lỡ xoá thủ tục có sẵn thì bấm **Nạp danh mục có sẵn** để thêm lại. Mã nào quá dày so với cỡ hiện tại sẽ có dòng cảnh báo màu vàng hoặc đỏ: nên dùng link ngắn hơn hoặc hiện ít mã hơn.
+5. Bấm **Về màn hình mã**. App tự khoá Cài đặt, lần sau vào phải nhập mật khẩu.
+
+Quên bấm về cũng không sao: 5 phút không thao tác là app tự khoá và quay lại màn hình mã.
+
+Muốn thu nhỏ hoặc phóng lại toàn màn hình thì di chuột rồi bấm nút mũi tên cạnh bánh răng, hoặc bấm **F11** (phím **Esc** không thoát toàn màn hình). Muốn tắt app thì vào Cài đặt bấm **Thoát app**.
+
+Mật khẩu chỉ giữ cho người khác không sửa danh sách mã trong app. Ai dùng được bàn phím vẫn có thể tắt app (Alt+F4), nên nếu máy để người dân tự chạm vào thì nên bật thêm chế độ kiosk của Windows.
 
 ### Quên mật khẩu
 
@@ -61,13 +68,15 @@ Actions sẽ tạo một Release có sẵn 2 file `.exe`.
 
 | File | Việc |
 |---|---|
-| `main.js` | Mở cửa sổ, phím F11/Esc, lưu dữ liệu và kiểm tra mật khẩu |
+| `main.js` | Mở cửa sổ toàn màn hình, phím F11, lưu dữ liệu và kiểm tra mật khẩu |
 | `preload.js` | Cầu nối an toàn giữa giao diện và `main.js` |
 | `lib/auth.js` | Băm mật khẩu bằng scrypt (không lưu mật khẩu gốc) |
 | `lib/store.js` | Đọc/ghi file JSON, ghi qua file tạm để không hỏng khi mất điện |
-| `src/logic.js` | Hàm thuần: chia lưới, độ dày mã, chuẩn hoá dữ liệu (có kiểm thử) |
-| `src/app.js`, `index.html`, `styles.css` | Giao diện 2 tab |
+| `src/logic.js` | Hàm thuần: chia lưới, độ dày mã, tách link, đọc bảng Excel, chuẩn hoá dữ liệu (có kiểm thử) |
+| `src/defaults.js` | Danh mục 18 thủ tục có sẵn |
+| `src/app.js`, `index.html`, `styles.css` | Giao diện màn hình mã và Cài đặt |
 | `src/vendor/` | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT, giống bản web) và [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0, đọc ảnh mã tải lên) |
+| `build/installer.nsh` | Trang tích chọn shortcut của bộ cài |
 | `build/icon.ico` | Biểu tượng app, cắt từ logo của trung tâm |
 
 ### Vì sao dùng Electron

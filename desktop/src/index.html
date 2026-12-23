@@ -7,33 +7,43 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<nav class="tabbar" id="tabbar">
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-display" data-tab="display" aria-selected="true">Hiển thị</button>
-    <button class="tab" role="tab" id="tab-settings" data-tab="settings" aria-selected="false">Cài đặt</button>
-  </div>
-  <button class="ghost" id="btn-fullscreen" title="Bật/tắt toàn màn hình (F11)">Toàn màn hình <kbd>F11</kbd></button>
-</nav>
-
 <main>
-  <!-- Tab Hiển thị: chỉ có đầu trang và lưới mã -->
-  <section class="view view-display" id="view-display" role="tabpanel" aria-labelledby="tab-display">
+  <!-- Màn hình mã: thứ duy nhất người dân thấy. Nút bánh răng chỉ hiện khi di chuột. -->
+  <section class="view view-display hide-cursor" id="view-display" aria-label="Màn hình mã">
+    <button type="button" class="gear gear-window" id="btn-window">
+      <svg id="icon-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+      <svg id="icon-grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    </button>
+    <button type="button" class="gear" id="btn-settings" title="Cài đặt" aria-label="Cài đặt">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
     <header class="banner" id="banner">
       <img id="banner-logo" alt="">
-      <h1 id="banner-name"></h1>
+      <div class="banner-text">
+        <p class="banner-agency" id="banner-agency"></p>
+        <h1 id="banner-name"></h1>
+        <p class="banner-note" id="banner-note"></p>
+      </div>
     </header>
     <div class="stage" id="stage">
       <div class="grid" id="grid"></div>
       <div class="empty" id="empty" hidden>
         <p class="empty-title">Chưa có mã nào để hiển thị</p>
-        <p>Vào tab <b>Cài đặt</b> để thêm mã và chọn mã cần hiện.</p>
+        <p>Bấm nút bánh răng ở góc trên bên phải để vào <b>Cài đặt</b> và thêm mã.</p>
       </div>
     </div>
   </section>
 
-  <!-- Tab Cài đặt: có mật khẩu -->
-  <section class="view view-settings" id="view-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+  <!-- Cài đặt: có mật khẩu -->
+  <section class="view view-settings" id="view-settings" aria-label="Cài đặt" hidden>
     <div class="wrap">
+      <div class="page-head">
+        <button type="button" id="btn-back">← Về màn hình mã</button>
+        <div class="page-tools" id="page-tools" hidden>
+          <button type="button" id="btn-fullscreen" title="Bật/tắt toàn màn hình (F11)"><span id="fullscreen-label">Toàn màn hình</span> <kbd>F11</kbd></button>
+          <button type="button" id="btn-quit">Thoát app</button>
+        </div>
+      </div>
 
       <!-- Lần đầu: tạo mật khẩu -->
       <form class="card gate" id="gate-create" hidden autocomplete="off">
@@ -58,10 +68,7 @@
 
       <!-- Nội dung cài đặt -->
       <div id="settings-body" hidden>
-        <div class="page-head">
-          <h2>Cài đặt</h2>
-          <button type="button" id="btn-lock">Khoá lại</button>
-        </div>
+        <h2 class="page-title">Cài đặt</h2>
 
         <section class="card">
           <h3>Đơn vị</h3>
@@ -80,16 +87,26 @@
         </section>
 
         <section class="card">
+          <h3>Bảng niêm yết</h3>
+          <label class="check"><input type="checkbox" id="board-on"> Hiện dạng bảng niêm yết: mỗi mã một thẻ viền đỏ, có tiêu đề bảng ở đầu màn hình</label>
+          <div id="board-fields">
+            <label class="lb" for="board-title">Tiêu đề bảng</label>
+            <input type="text" id="board-title" maxlength="200">
+            <label class="lb" for="board-note">Dòng hướng dẫn</label>
+            <input type="text" id="board-note" maxlength="200">
+          </div>
+        </section>
+
+        <section class="card">
           <h3>Thêm mã</h3>
           <form id="add-form" autocomplete="off">
-            <label class="lb" for="add-title">Tiêu đề (hiện dưới mã)</label>
-            <input type="text" id="add-title" maxlength="200" placeholder="Ví dụ: Đăng ký khai sinh">
-            <div class="seg" role="radiogroup" aria-label="Cách thêm mã">
+            <div class="seg" role="group" aria-label="Cách thêm mã">
               <button type="button" class="seg-btn" data-mode="link" aria-pressed="true">Dán link</button>
               <button type="button" class="seg-btn" data-mode="image" aria-pressed="false">Tải ảnh mã QR</button>
             </div>
             <div id="add-link-box">
-              <textarea id="add-link" rows="2" placeholder="https://dichvucong.gov.vn/..."></textarea>
+              <textarea id="add-link" rows="4" spellcheck="false" aria-label="Link" placeholder="https://dichvucong.gov.vn/..."></textarea>
+              <p class="hint">Mỗi link một dòng. Có sẵn danh sách trong Excel thì chép 2 cột tiêu đề và link rồi dán vào đây.</p>
             </div>
             <div id="add-image-box" hidden>
               <label class="drop" id="drop" for="add-image">
@@ -99,8 +116,18 @@
               <input type="file" id="add-image" accept="image/*" hidden>
               <p class="hint" id="add-image-note"></p>
             </div>
+            <div id="add-title-box">
+              <label class="lb" for="add-title">Tiêu đề (hiện dưới mã)</label>
+              <input type="text" id="add-title" maxlength="200" placeholder="Ví dụ: Đăng ký khai sinh">
+            </div>
+            <!-- Nhiều link: mỗi link một ô tiêu đề -->
+            <div id="bulk" hidden>
+              <p class="lb">Nhập tiêu đề cho từng mã (hiện dưới mã). Bấm Enter để xuống ô tiếp theo.</p>
+              <ol class="bulk-list" id="bulk-list"></ol>
+              <p class="hint" id="bulk-note" aria-live="polite"></p>
+            </div>
             <p class="err" id="add-err"></p>
-            <button class="primary" type="submit">Thêm mã</button>
+            <button class="primary" type="submit" id="add-btn">Thêm mã</button>
           </form>
         </section>
 
@@ -108,11 +135,12 @@
           <div class="list-head">
             <h3>Danh sách mã <span class="count" id="list-count"></span></h3>
             <div class="row-btns">
+              <button type="button" id="add-defaults" title="Thêm lại những thủ tục có sẵn mà danh sách đang thiếu">Nạp danh mục có sẵn</button>
               <button type="button" id="show-all">Hiện tất cả</button>
               <button type="button" id="show-none">Ẩn tất cả</button>
             </div>
           </div>
-          <p class="hint">Đánh dấu ô bên trái để mã hiện trên tab Hiển thị. Sửa tiêu đề ngay trong ô chữ. Thứ tự trên màn hình theo thứ tự danh sách.</p>
+          <p class="hint">Đánh dấu ô bên trái để mã hiện trên màn hình. Sửa tiêu đề ngay trong ô chữ. Thứ tự trên màn hình theo thứ tự danh sách.</p>
           <ul class="list" id="list"></ul>
           <p class="muted" id="list-empty" hidden>Chưa có mã nào. Thêm mã ở phần bên trên.</p>
         </section>
@@ -139,6 +167,7 @@
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/jsQR.js"></script>
 <script src="logic.js"></script>
+<script src="defaults.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
